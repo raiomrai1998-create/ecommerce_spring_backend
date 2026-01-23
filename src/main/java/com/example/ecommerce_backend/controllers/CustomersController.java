@@ -3,9 +3,11 @@ package com.example.ecommerce_backend.controllers;
 
 import com.example.ecommerce_backend.models.Customers;
 import com.example.ecommerce_backend.repositries.CustomersRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
@@ -31,10 +33,14 @@ public class CustomersController {
     public Customers update(@RequestBody Customers data) {
         return cr.save(data);
     }
+
     @DeleteMapping("/customers/{id}")
-    public String delete(@PathVariable Long id){
-        cr.deleteById((id));
-        return "Data Delete";
+    public ResponseEntity<?> delete(@PathVariable Long id){
+        cr.deleteById(id);
+        return ResponseEntity.ok(Map.of(
+                "status","success",
+                "message","Customer Delete Successful"
+        ));
     }
     @GetMapping("/customers/{id}")
     public Customers getsingle(@PathVariable Long id){
